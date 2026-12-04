@@ -1,7 +1,8 @@
 import { createBrowserRouter } from "react-router";
 import about from "../pages/about/about";
 import home from "../pages/home/home";
-import register from "../pages/register/register";
+import register from "../pages/register/Register";
+import login from "../pages/login/login";
 import PublicLayout from "../layouts/PublicLayout";
 
 const router = createBrowserRouter([
@@ -19,7 +20,6 @@ const router = createBrowserRouter([
                     }
                 }
             },
-            
             {
                 path: '/about',
                 lazy: async() => {
@@ -30,11 +30,21 @@ const router = createBrowserRouter([
                     }
                 }
             },
-
-             {
+            {
                 path: '/register',
                 lazy: async() => {
-                    const module = await import("../pages/register/register")
+                    const module = await import("../pages/register/Register")
+
+                    return {
+                        Component: module.default
+                    }
+                }
+            },
+            // Tambahan route /login dari kode teman
+            {
+                path: '/login',
+                lazy: async() => {
+                    const module = await import("../pages/login/login")
 
                     return {
                         Component: module.default
@@ -43,9 +53,6 @@ const router = createBrowserRouter([
             }
         ]
     },
-
-
-    
 ])
 
 export default router
